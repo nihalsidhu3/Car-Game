@@ -2,7 +2,7 @@ import java.util.Random;
 import java.awt.Rectangle;
 import processing.core.PApplet;
 import processing.core.PImage;
-public class Sketch1 extends PApplet{
+public class CarGame extends PApplet{
     int w = 400;
     int h = 400;
     int carX = w/40*19;
@@ -89,11 +89,11 @@ public class Sketch1 extends PApplet{
                 Rectangle green = new Rectangle(rectX[i],badcar[i],bCar.width,bCar.height);
                 if(yellow.intersects(green)||fuel<=0||carX<=0||carX+img.width>=w){
                     carY = h*2;
-                    gamable = gamable + "Game Over"+"         ";
+                    gamable = gamable + "Game Over";
                     eX = carX;
                     eY = h/10*7;
                     isCrashed = true;
-                    play = play + "Press r to replay" + "   ";
+                    play = play + "Press r to replay";
                 }
                 if (key=='r' && isCrashed){
                     isCrashed = false;
@@ -225,8 +225,8 @@ public class Sketch1 extends PApplet{
         }
     }
     public static void main(String[] args) {
-        String[] processingArgs = {"Sketch1"};
-        Sketch1 mySketch = new Sketch1();
-        PApplet.runSketch(processingArgs, mySketch);
+        String[] processingArgs = {"Car Game"};
+        CarGame game = new CarGame();
+        PApplet.runSketch(processingArgs, game);
     }
 }
